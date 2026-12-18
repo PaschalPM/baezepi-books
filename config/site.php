@@ -12,6 +12,7 @@
 
 // Publisher profiles, shown in the footer and on the contact page.
 $social = [
+    'Facebook' => 'https://www.facebook.com/share/1NnX73G1up/',
     'Instagram' => 'https://www.instagram.com/baeze_pi',
     'TikTok' => 'https://www.tiktok.com/@baeze.publishing',
     'X' => 'https://x.com/baezepublishing',
