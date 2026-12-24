@@ -15,7 +15,10 @@ use Illuminate\Support\Str;
 class Book extends Model
 {
     /** Store names offered as suggestions in the admin; any name can be typed. */
-    public const STORES = ['Amazon', 'Barnes & Noble', 'Bookshop.org', 'Apple Books', 'Google Play Books', 'Kobo', 'Audible', 'Waterstones', 'Selar'];
+    public const STORES = ['Selar', 'Amazon', 'Barnes & Noble', 'Bookshop.org', 'Apple Books', 'Google Play Books', 'Kobo', 'Audible', 'Waterstones'];
+
+    /** Store filled in on the first Where to buy row of a book that has no links yet. */
+    public const DEFAULT_STORE = 'Selar';
 
     /** Colour schemes for the CSS-drawn cover used when no image is uploaded. */
     public const COVER_STYLES = ['forest', 'ochre', 'ink', 'clay', 'paper'];

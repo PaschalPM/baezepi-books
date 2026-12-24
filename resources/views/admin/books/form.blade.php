@@ -85,7 +85,7 @@
             </label>
         </div>
 
-        @php($links = old('buy_links', $book->buy_links ?: [['label' => '', 'url' => '']]))
+        @php($links = old('buy_links', $book->buy_links ?: [['label' => \App\Models\Book::DEFAULT_STORE, 'url' => '']]))
         <div class="panel stack">
             <div>
                 <h2>Where to buy</h2>
@@ -97,7 +97,7 @@
                     <div class="buy-row" data-buy-row>
                         <label class="field">
                             <span>Store</span>
-                            <input type="text" name="buy_links[{{ $i }}][label]" value="{{ $link['label'] ?? '' }}" list="store-names" maxlength="60" placeholder="e.g. Amazon">
+                            <input type="text" name="buy_links[{{ $i }}][label]" value="{{ $link['label'] ?? '' }}" list="store-names" maxlength="60" placeholder="e.g. Selar">
                             @error("buy_links.$i.label") <small class="error">{{ $message }}</small> @enderror
                         </label>
                         <label class="field">
@@ -123,7 +123,7 @@
                 <div class="buy-row" data-buy-row>
                     <label class="field">
                         <span>Store</span>
-                        <input type="text" name="buy_links[__i__][label]" list="store-names" maxlength="60" placeholder="e.g. Amazon">
+                        <input type="text" name="buy_links[__i__][label]" list="store-names" maxlength="60" placeholder="e.g. Selar">
                     </label>
                     <label class="field">
                         <span>Link</span>

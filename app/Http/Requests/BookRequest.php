@@ -63,7 +63,10 @@ class BookRequest extends FormRequest
         ]);
     }
 
-    /** Buy-link rows with both fields empty are ignored; everything else is trimmed and kept in order. */
+    /**
+     * Buy-link rows with both fields empty are ignored, as is the pre-filled default store left without a link;
+     * everything else is trimmed and kept in order.
+     */
     private function buyLinks(): array
     {
         return collect($this->input('buy_links', []))
@@ -71,7 +74,7 @@ class BookRequest extends FormRequest
                 'label' => trim((string) ($link['label'] ?? '')),
                 'url' => trim((string) ($link['url'] ?? '')),
             ])
-            ->reject(fn ($link) => $link['label'] === '' && $link['url'] === '')
+            ->reject(fn ($link) => $link['url'] === '' && in_array($link['label'], ['', Book::DEFAULT_STORE], true))
             ->values()
             ->all();
     }

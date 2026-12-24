@@ -205,6 +205,22 @@ class AdminBooksTest extends TestCase
             ->assertSee('value="https://www.amazon.com/dp/123"', false);
     }
 
+    public function test_selar_is_filled_in_as_the_default_store_and_ignored_without_a_link(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/admin/books/create')->assertOk()
+            ->assertSee('name="buy_links[0][label]" value="Selar"', false);
+
+        $this->post('/admin/books', [
+            'title' => 'Selar Default',
+            'cover_style' => 'forest',
+            'buy_links' => [['label' => 'Selar', 'url' => '']],
+        ])->assertSessionHasNoErrors()->assertRedirect('/admin/books');
+
+        $this->assertSame([], Book::sole()->buy_links ?? []);
+    }
+
     public function test_books_without_buy_links_fall_back_to_the_checkout_button(): void
     {
         Book::create(['title' => 'No Links', 'cover_style' => 'forest']);
